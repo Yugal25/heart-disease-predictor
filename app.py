@@ -9,71 +9,43 @@ scaler = joblib.load("scaler.pkl")
 expected_columns = joblib.load("columns.pkl")
 
 
-st.title("Heart Disease Prediction by Yugal 💕")
+st.title("Heart Disease Prediction by Yugal")
 st.markdown("Provide the following details")
 
 
-# User inputs
-age = st.slider("Age", 18, 100, 40)
+age = st.slider("Age", 18, 100, 40,
+    help="Patient's age in years. Default: 40.")
 
-sex = st.selectbox(
-    "Sex",
-    ["M", "F"]
-)
+sex = st.selectbox("Sex", ["M", "F"],
+    help="M = Male, F = Female. Default: M.")
 
-chest_pain = st.selectbox(
-    "Chest Pain Type",
-    ["ATA", "NAP", "TA", "ASY"]
-)
+chest_pain = st.selectbox("Chest Pain Type", ["ATA", "NAP", "TA", "ASY"],
+    help="Type of chest pain. ATA = atypical angina, NAP = non-anginal pain, TA = typical angina, ASY = asymptomatic/no clear chest pain. Default: ATA.")
 
-resting_BP = st.number_input(
-    "Resting Blood Pressure (mm Hg)",
-    min_value=80,
-    max_value=200,
-    value=120
-)
+resting_BP = st.number_input("Resting Blood Pressure (mm Hg)", 80, 200, 120,
+    help="Blood pressure when the person is resting. Normal is usually around 120/80 mm Hg. Default: 120.")
 
-cholesterol = st.number_input(
-    "Cholesterol (mg/dL)",
-    min_value=100,
-    max_value=600,
-    value=200
-)
+cholesterol = st.number_input("Cholesterol (mg/dL)", 100, 600, 200,
+    help="Serum cholesterol level in blood. Default: 200 mg/dL.")
 
-fasting_BS = st.selectbox(
-    "Fasting Blood Sugar > 120 mg/dL",
-    [0, 1]
-)
+fasting_BS = st.selectbox("Fasting Blood Sugar > 120 mg/dL", [0, 1],
+    help="0 = fasting blood sugar is 120 or below. 1 = above 120. Default: 0.")
 
-resting_ecg = st.selectbox(
-    "Resting ECG",
-    ["Normal", "ST", "LVH"]
-)
+resting_ecg = st.selectbox("Resting ECG", ["Normal", "ST", "LVH"],
+    help="Heart electrical test result at rest. Normal = normal ECG, ST = ST-T wave abnormality, LVH = left ventricular hypertrophy. Default: Normal.")
 
-max_hr = st.slider(
-    "Maximum Heart Rate",
-    60,
-    220,
-    150
-)
+max_hr = st.slider("Maximum Heart Rate", 60, 220, 150,
+    help="Highest heart rate achieved during exercise/test. Default: 150.")
 
-oldpeak = st.number_input(
-    "Oldpeak",
-    min_value=-3.0,
-    max_value=10.0,
-    value=1.0,
-    step=0.1
-)
+oldpeak = st.number_input("Oldpeak", -3.0, 10.0, 1.0, step=0.1,
+    help="ST depression during exercise compared to rest. Higher value may show more heart stress. Default: 1.0.")
 
-exercise_angina = st.selectbox(
-    "Exercise-Induced Angina",
-    ["Y", "N"]
-)
+exercise_angina = st.selectbox("Exercise-Induced Angina", ["Y", "N"],
+    help="Chest pain caused by exercise. Y = Yes, N = No. Default: Y.")
 
-st_slope = st.selectbox(
-    "ST Slope",
-    ["Up", "Flat", "Down"]
-)
+st_slope = st.selectbox("ST Slope", ["Up", "Flat", "Down"],
+    help="Slope of the ST segment during peak exercise. Up is usually better, Flat/Down may indicate risk. Default: Up.")
+
 if st.button("Predict"):
 
     input_data = pd.DataFrame({
@@ -104,6 +76,6 @@ if st.button("Predict"):
     prediction = model.predict(input_data_scaled)[0]
 
     if prediction == 1:
-        st.error("⚠️ Heart Disease Risk Detected")
+        st.error("Heart Disease Risk Detected ")
     else:
-        st.success("✅ No Heart Disease Risk Detected")
+        st.success("No Heart Disease Risk Detected")
